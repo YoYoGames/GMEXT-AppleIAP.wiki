@@ -38,7 +38,7 @@ These are the module's constants:
 
 This function reads the product order override that determines the promoted product order on this device.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm).
 
 <br>
 
@@ -58,7 +58,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Triggers:**
 
-> [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+> [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
 
 |Key|Type|Description|
 |----|----|----|
@@ -80,7 +80,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 This function overrides the promoted product order on this device.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm).
 
 <br>
 
@@ -104,7 +104,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Triggers:**
 
-> [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+> [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
 
 |Key|Type|Description|
 |----|----|----|
@@ -125,7 +125,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 This function reads the visibility setting of a promoted product in the App Store for this device.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm).
 
 <br>
 
@@ -149,7 +149,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Triggers:**
 
-> [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+> [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
 
 |Key|Type|Description|
 |----|----|----|
@@ -172,7 +172,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 This function updates the visibility of the product on the App Store, per device.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm).
 
 <br>
 
@@ -197,7 +197,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Triggers:**
 
-> [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+> [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
 
 |Key|Type|Description|
 |----|----|----|

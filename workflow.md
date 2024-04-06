@@ -9,7 +9,7 @@ The workflow consists of the following main parts:
 
 ### The Asynchronous IAP Event
 
-When using the Apple IAP extension in your projects, you will be calling different functions that will trigger "callbacks" from the Apple API. What this means is that certain functions will be run but won't return a result until sometime in the future - which could be the next step, or it could be a few seconds later. This result, when it comes, is called the "callback" and is Apple's IAP API responding to something you've done. This callback is dealt with in the [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm). This event will always have a DS map in the GML variable [async_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm), and this map can be parsed to get the required information. Each function will generate different callbacks, but they will all have the `"id"` key in common:
+When using the Apple IAP extension in your projects, you will be calling different functions that will trigger "callbacks" from the Apple API. What this means is that certain functions will be run but won't return a result until sometime in the future - which could be the next step, or it could be a few seconds later. This result, when it comes, is called the "callback" and is Apple's IAP API responding to something you've done. This callback is dealt with in the [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm). This event will always have a DS map in the GML variable [async_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm), and this map can be parsed to get the required information. Each function will generate different callbacks, but they will all have the `"id"` key in common:
 
 > The `"id"` key holds an [iap_event_id](general#iap_event_id) constant with the ID of the event that has been triggered. For example, if it's an event for a product query, then the constant will be `iap_product_update`.
 
@@ -37,10 +37,10 @@ The rest of the key/value pairs in the map depends on the function that triggere
 ## Purchasing Products
 
 1. Call [iap_PurchaseProduct](general#iap_purchaseproduct) to purchase a product.
-2. In the [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm), check for the event type `iap_payment_queue_update`.
+2. In the [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm), check for the event type `iap_payment_queue_update`.
 3. Validate the receipt using [iap_ValidateReceipt](general#iap_validatereceipt).
   * If the receipt isn't valid, refresh the receipt using [iap_RefreshReceipt](general#iap_refreshreceipt).
-    * Listen to the [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm) of type `iap_receipt_refresh`.
+    * Listen to the [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm) of type `iap_receipt_refresh`.
     * If the status is `iap_receipt_refresh_success`, validate the receipt using [iap_ValidateReceipt](general#iap_validatereceipt).
       * If the receipt isn't valid then finish the transaction with [iap_FinishTransaction](general#iap_finishtransaction).
     * Handle the purchases with a function such as `HandlePurchases`.
@@ -50,7 +50,7 @@ The rest of the key/value pairs in the map depends on the function that triggere
 
 ## Initialising Your IAPs
 
-When dealing with IAPs we recommend that you have a dedicated, persistent, controller instance that deals with all the initialisation as well as the callback [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm) that the different functions generate. This keeps it all in one place and you only need to add purchase functions to buttons and things for the player to interact with. This article builds on this premise, however you don't have to do it this way if that's not appropriate to your project.
+When dealing with IAPs we recommend that you have a dedicated, persistent, controller instance that deals with all the initialisation as well as the callback [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm) that the different functions generate. This keeps it all in one place and you only need to add purchase functions to buttons and things for the player to interact with. This article builds on this premise, however you don't have to do it this way if that's not appropriate to your project.
 
 > [!NOTE]
 >
@@ -87,7 +87,7 @@ You'll notice that we first add macros for the product IDs, then initialise the 
 
 ## Product Queries
 
-Querying your products is not essential, however doing so means that you can then display up-to-date and localised information about them in your game, rather than hard-coding them. When you send off a product query request it will trigger an [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm) where the DS map [async_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) will have an `"id"` key with the constant `iap_product_update` as the value. This would be dealt with in the Async Event something like this:
+Querying your products is not essential, however doing so means that you can then display up-to-date and localised information about them in your game, rather than hard-coding them. When you send off a product query request it will trigger an [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm) where the DS map [async_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) will have an `"id"` key with the constant `iap_product_update` as the value. This would be dealt with in the Async Event something like this:
 
 ```gml
 /// Async IAP Event
@@ -142,7 +142,7 @@ function HandleProducts(_products) {
 
 ## Purchase Queries
 
-It may be that the game was closed before a purchase could be completed, or something went wrong or even that the user has changed devices while a purchase was in progress. To deal with those - and other - potential issues, you must query ongoing purchases at the start of your game too. This is done with the function [iap_QueryPurchases](general#iap_querypurchases), and should be done after initialising the IAPs in the [Create Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Object_Events.htm), or after querying product details in the [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm).
+It may be that the game was closed before a purchase could be completed, or something went wrong or even that the user has changed devices while a purchase was in progress. To deal with those - and other - potential issues, you must query ongoing purchases at the start of your game too. This is done with the function [iap_QueryPurchases](general#iap_querypurchases), and should be done after initialising the IAPs in the [Create Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Object_Events.htm), or after querying product details in the [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm).
 
 The purchase query function will *not* generate an async event callback, but will instead immediately return the outstanding purchase requests which can be dealt with something like this:
 
@@ -167,7 +167,7 @@ if (_purchases_json != "")
 
 ## Restoring Purchases
 
-Apple's rules state that you must have a button in your game to restore purchases, and to do this you would call the function [iap_RestorePurchases](general#iap_restorepurchases). This will trigger an [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm) where the [async_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) map has the `"id"` constant `iap_payment_queue_update`. See the code example of [iap_RestorePurchases](general#iap_restorepurchases) for an example on how to check this in the [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm).
+Apple's rules state that you must have a button in your game to restore purchases, and to do this you would call the function [iap_RestorePurchases](general#iap_restorepurchases). This will trigger an [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm) where the [async_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) map has the `"id"` constant `iap_payment_queue_update`. See the code example of [iap_RestorePurchases](general#iap_restorepurchases) for an example on how to check this in the [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm).
 
 ## Making a Purchase
 
@@ -177,16 +177,16 @@ To make a purchase of a product, you must call the function [iap_PurchaseProduct
 iap_PurchaseProduct(product_id);
 ```
 
-This function will generate an [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm) of ID (or type) `iap_payment_queue_update`. This can then be processed in the exact same way as outlined above in the section on [Restoring Purchases](#restoring-purchases), as the async callback is identical.
+This function will generate an [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm) of ID (or type) `iap_payment_queue_update`. This can then be processed in the exact same way as outlined above in the section on [Restoring Purchases](#restoring-purchases), as the async callback is identical.
 
 ## Validating
 
 Before awarding and finalising any purchases, they must first be **validated**. Apple recommends that you do this with a private server but there is also a function to validate locally, but this is slightly less secure and requires you to include a **Root Certificate** with your game (see the section on [Setting Up Your Game](#setting-up-your-game) for more details). The general workflow for validating using the two methods would be:
 
-* **Server**: When a purchase or restore event is triggered, you would get the purchase receipt (using the function [iap_GetReceipt](general#iap_getreceipt)) and then send that off to your server using one of the [http_*() functions](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asynchronous_Functions/HTTP/HTTP.htm). This would then validate the purchase with Apple and send a response back. This response would then be dealt with in the [HTTP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/HTTP.htm), where you would then award the user the product they've bought or enable any features it unlocked. You would also store these details on your server so the game can check on restart any purchases or subscriptions. For more information, please see the [Apple Documentation](https://developer.apple.com/documentation/appstorereceipts).
+* **Server**: When a purchase or restore event is triggered, you would get the purchase receipt (using the function [iap_GetReceipt](general#iap_getreceipt)) and then send that off to your server using one of the [http_*() functions](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asynchronous_Functions/HTTP/HTTP.htm). This would then validate the purchase with Apple and send a response back. This response would then be dealt with in the [Http Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/HTTP.htm), where you would then award the user the product they've bought or enable any features it unlocked. You would also store these details on your server so the game can check on restart any purchases or subscriptions. For more information, please see the [Apple Documentation](https://developer.apple.com/documentation/appstorereceipts).
 * **Local**: To validate locally, you must first call the function [iap_GetReceipt](general#iap_getreceipt) to retrieve the receipt file, and then call the function [iap_ValidateReceipt](general#iap_validatereceipt). If that returns `true` then you can award products and unlock features as required. This would then be securely stored to a file so that on game restart it can be checked and all features or items be unlocked correctly.
 
-If validation fails you can re-check again by requesting a new receipt with the function [iap_RefreshReceipt](general#iap_refreshreceipt). This will trigger an [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm), and in this event the [async_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) DS map `"id"` key will be the constant `iap_receipt_refresh`. It will also have an additional key `"status"`, which will be one of two constants: `iap_receipt_refresh_success` or `iap_receipt_refresh_failure`. If the refresh is successful, you can then retrieve the new receipt using the [iap_GetReceipt](general#iap_getreceipt) function and go ahead and validate as before, but if it fails then you may want to try again at least once before deciding that something is wrong.
+If validation fails you can re-check again by requesting a new receipt with the function [iap_RefreshReceipt](general#iap_refreshreceipt). This will trigger an [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm), and in this event the [async_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) DS map `"id"` key will be the constant `iap_receipt_refresh`. It will also have an additional key `"status"`, which will be one of two constants: `iap_receipt_refresh_success` or `iap_receipt_refresh_failure`. If the refresh is successful, you can then retrieve the new receipt using the [iap_GetReceipt](general#iap_getreceipt) function and go ahead and validate as before, but if it fails then you may want to try again at least once before deciding that something is wrong.
 
 > [!NOTE]
 >
@@ -219,7 +219,7 @@ After making any purchase, it must be validated and finalised using the function
 
 ## Cancelled Purchases
 
-If at any time during the product/subscription purchase you cancel and give up on buying the product, this will result in an [IAP Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm) of type `iap_payment_queue_update`.
+If at any time during the product/subscription purchase you cancel and give up on buying the product, this will result in an [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm) of type `iap_payment_queue_update`.
 
 More information is provided in the `"response_json"` key. You can get this information from parsing the string using [json_parse](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/File_Handling/Encoding_And_Hashing/json_parse.htm), which returns a [Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm):
 
