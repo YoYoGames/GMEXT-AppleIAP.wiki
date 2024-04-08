@@ -54,6 +54,7 @@ This section lists the structs of this extension.
 * [ProductInfo](general#productinfo)
 * [PurchaseInfo](general#purchaseinfo)
 * [ProductSubscriptionPeriod](general#productsubscriptionperiod)
+* [ProductDiscount](general#productdiscount)
 
 <br>
 
@@ -853,7 +854,28 @@ This struct is referenced by the following structs:
 |Member|Type|Description|
 |----|----|----|
 |numberOfUnits|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of "units" that the subscription is for.|
-|units|[iap_product_period_unit](general#iap_product_period_unit)|The unit used to calculate the duration of the subscription.|
+|unit|[iap_product_period_unit](general#iap_product_period_unit)|The unit used to calculate the duration of the subscription.|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# ProductDiscount
+
+This struct stores the details of an introductory offer or a promotional offer for an auto-renewable subscription.
+
+This struct is referenced by the following structs:
+
+* [ProductInfo](general#productinfo)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|price|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The discount price of the product in the local currency, represented as a string.|
+|priceLocale|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The language code for the locale. Examples of language codes include "en", "es", and "zh".|
 
 <br>
 
@@ -869,17 +891,21 @@ This struct stores info about a product.
 
 |Member|Type|Description|
 |----|----|----|
-|productId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique ID for the product as a string, for example `"mac_consumable"`.|
-|price|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The localised price of the product as a string, for example `"£0.99"`.|
-|localizedDescription|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|This holds the description of the product as a string, and localised.|
+|price|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The localised price of the product as a string, for example `"0.99"`.|
+|locale_localeIdentifier|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Examples of locale identifiers include "en_GB", "es_ES_PREEURO".|
 |localizedTitle|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|This holds the title of the product as a string, and localised.|
-|locale|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A string representing the user's region settings (see [Language and Locale IDs](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPInternational/LanguageandLocaleIDs/LanguageandLocaleIDs.html) for more information).|
-|isDownloadable|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This will be a boolean `true` or `false`, depending on whether the App Store has downloadable content for this product.|
-|discounts|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm)|This will hold an array where each list entry corresponds to a discount value.|
-|ISOCountryCode|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|This is the [ISO 3166-1](https://en.wikipedia.org/wiki/ISO_3166-1) country code, as a string (for example: `"USA"`, `"EUR"`, `"JPY"`)|
-|ISOLanguageCode|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|This is the [ISO 639-2](https://en.wikipedia.org/wiki/List_of_ISO_639-2_codes) language code, as a string (for example: `"en"`, `"es"`, `"zh"`)|
-|ISOCurrencyCode|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|This is the [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code as a string (for example: `"$"`, `"€"`, `"¥"`)|
-|subscriptionPeriod|[ProductSubscriptionPeriod](general#productsubscriptionperiod)|This is a struct with information on the subscription period.|
+|localizedDescription|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|This holds the description of the product as a string, and localised.|
+|productId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique ID for the product as a string, for example `"mac_consumable"`.|
+|currencyCode|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The currency code for the locale. Example currency codes include "USD", "EUR", and "JPY".|
+|currencySymbol|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The currency symbol for the locale. Example currency symbols include "$", "€", and "¥".|
+|locale_languageCode|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The language code for the locale. Examples of language codes include "en", "es", and "zh". (macOS 10.12+)|
+|introductoryPrice|[ProductDiscount](general#productdiscount)|The object containing introductory price information for the product. (macOS 10.13+, iOS 11.2+, tvOS 11.2+)|
+|discounts|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [ProductDiscount](general#productdiscount)|This will hold an array where each list entry corresponds to a discount value. (macOS 10.14+, iOS 12.2+, tvOS 12.2+)|
+|subscriptionPeriod|[ProductSubscriptionPeriod](general#productsubscriptionperiod)|The period details for products that are subscriptions. (macOS 10.13+, iOS 11.2+, tvOS 11.2+)|
+|subscriptionGroupIdentifier|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The identifier of the subscription group to which the subscription belongs. (macOS 10.14+, iOS 12.0+, tvOS 12.0+)|
+|downloadContentVersion|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A string that identifies which version of the content is available for download. (macOS 10.15+, iOS 6.0+, tvOS 9.0+)|
+|downloadContentLengths|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The lengths of the downloadable files available for this product. (macOS 10.15+, iOS 6.0+, tvOS 9.0+)|
+|isDownloadable|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This will be a boolean `true` or `false`, depending on whether the App Store has downloadable content for this product. (macOS 10.15+, iOS 6.0+, tvOS 9.0+)|
 
 <br>
 
