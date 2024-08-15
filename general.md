@@ -76,6 +76,10 @@ This function initialises the Apple In-App Purchase API.
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -101,6 +105,10 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > iap_QueryProducts()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -182,6 +190,10 @@ This function checks whether the user currently signed in on the device has auth
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -236,6 +248,10 @@ This function adds a product to the internal IAP product list, preparing it for 
 |Argument|Type|Description|
 |----|----|----|
 |product_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The product ID string of the product being added|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -295,6 +311,10 @@ This function operates asynchronously, which means that it does not immediately 
 > ```gml
 > iap_PurchaseProduct()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -415,6 +435,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > [iap_purchase_state](general#iap_purchase_state)
@@ -489,6 +513,10 @@ When calling this function, you need to supply the product token string (as retu
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -528,6 +556,10 @@ The function returns the purchases as a JSON-encoded string that you can parse u
 > ```gml
 > iap_QueryPurchases()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -574,6 +606,10 @@ This function can be used to retrieve the receipt string for all purchases curre
 > ```gml
 > iap_GetReceipt()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -627,6 +663,10 @@ With this function you can request a new receipt for all purchases pertaining to
 > ```gml
 > iap_RefreshReceipt()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -706,6 +746,10 @@ This function can be used for local receipt validation with Apple. In general, y
 > ```gml
 > iap_ValidateReceipt()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 

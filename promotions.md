@@ -50,6 +50,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -93,6 +97,10 @@ This function operates asynchronously, which means that it does not immediately 
 |Argument|Type|Description|
 |----|----|----|
 |products|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A JSON-encoded string of an array of IAP identifiers.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -141,6 +149,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
 > N/A
@@ -186,6 +198,10 @@ This function operates asynchronously, which means that it does not immediately 
 |----|----|----|
 |product|[iap_promotion_event_id](promotions#iap_promotion_event_id)|The IAP identifier of the product.|
 |visibility|[iap_promotion_visibility](promotions#iap_promotion_visibility)|The visibility of the product.|
+
+<br>
+
+ <br>
 
 <br>
 
