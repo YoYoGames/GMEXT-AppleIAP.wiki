@@ -91,7 +91,7 @@ Now that you have your initial IAP setup in the App Store Connect console, you n
 
 Save this setting now by clicking **OK** and you are almost ready to code, build, and then test purchases.
 
-If you're not going to use your own server to validate purchases (something that Apple recommends), there is a way to validate locally - that is almost as secure - using the extension function [iap_ValidateReceipt](general#iap_validatereceipt). Using this function, however, requires you to supply your **Apple Inc. Root Certificate** and include it with your project in the [Included Files](https://manual.gamemaker.io/monthly/en/Settings/Included_Files.htm).
+If you're not going to use your own server to validate purchases (something that Apple recommends), there is a way to validate locally - that is almost as secure - using the extension function [~~iap_ValidateReceipt~~ :no_entry:](general#iap_validatereceipt). Using this function, however, requires you to supply your **Apple Inc. Root Certificate** and include it with your project in the [Included Files](https://manual.gamemaker.io/monthly/en/Settings/Included_Files.htm).
 
 ![Root Certificate](assets/IAP_iOSRootCert.png)
 

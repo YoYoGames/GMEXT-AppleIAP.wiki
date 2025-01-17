@@ -14,7 +14,7 @@ It is worth noting that in some cases the function description will mention the 
 
 > IMPORTANT
 >
->  In order for the function [iap_ValidateReceipt](general#iap_validatereceipt) to return a `true` response, users must download the Apple Inc. Root Certificate and include it with their project in the [Included Files](https://manual.gamemaker.io/monthly/en/Settings/Included_Files.htm) (using included files covers iOS/tvOS and macOS). See:
+>  In order for the function [~~iap_ValidateReceipt~~ :no_entry:](general#iap_validatereceipt) to return a `true` response, users must download the Apple Inc. Root Certificate and include it with their project in the [Included Files](https://manual.gamemaker.io/monthly/en/Settings/Included_Files.htm) (using included files covers iOS/tvOS and macOS). See:
 > 
 > * https://www.apple.com/certificateauthority/
 > * https://www.apple.com/appleca/AppleIncRootCertificate.cer
@@ -35,7 +35,7 @@ These are the general functions of the extension.
 * [iap_QueryPurchases](general#iap_querypurchases)
 * [iap_GetReceipt](general#iap_getreceipt)
 * [iap_RefreshReceipt](general#iap_refreshreceipt)
-* [iap_ValidateReceipt](general#iap_validatereceipt)
+* [~~iap_ValidateReceipt~~ :no_entry:](general#iap_validatereceipt)
 
 ## Constants
 
@@ -737,7 +737,13 @@ switch(_event_id)
 
 # iap_ValidateReceipt
 
+> :no_entry: This function was **deprecated** with version 2.0.3.
+
 This function can be used for local receipt validation with Apple. In general, you'd want to use a private server for validation of all purchases (especially subscriptions), but if that is not possible then you can use this function, after calling the [iap_GetReceipt](general#iap_getreceipt) function to validate purchases. The function will return `true` if validation has been successful, or `false` otherwise, in which case you should attempt to refresh and revalidate the receipt using [iap_RefreshReceipt](general#iap_refreshreceipt).
+
+> [!NOTE]
+>
+>  This function was deprecated and now always returns `true`.
 
 <br>
 
@@ -762,6 +768,12 @@ This function can be used for local receipt validation with Apple. In general, y
 **Example:**
 
 See [iap_PurchaseProduct](general#iap_purchaseproduct) for an example on how to use this function.
+
+<br>
+
+**Versioning:**
+
+* `2.0.3` - This function was deprecated
 
 <br>
 
